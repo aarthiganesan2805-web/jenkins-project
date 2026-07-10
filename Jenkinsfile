@@ -21,8 +21,8 @@ pipeline {
                 echo 'Running Calculator Application...'
                 bat '''
                 (
-                echo 1
-                echo 10
+                echo 2
+                echo 30
                 echo 20
                 echo 5
                 ) | java Calculator

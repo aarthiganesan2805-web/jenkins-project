@@ -21,7 +21,7 @@ pipeline {
                 echo 'Running Calculator Application...'
                 bat '''
                 (
-                echo 3
+                echo 2
                 echo 6
                 echo 2
                 echo 5

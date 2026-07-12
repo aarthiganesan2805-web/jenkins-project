@@ -1,37 +1,38 @@
 pipeline {
+
     agent any
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out source code...'
+                echo 'Checking source code...'
             }
         }
 
         stage('Compile') {
             steps {
-                echo 'Compiling Calculator.java...'
-                bat 'javac Calculator.java'
+                bat 'javac -cp ".;lib\\mysql-connector-j-9.7.0.jar" *.java'
             }
         }
 
         stage('Run') {
             steps {
-                echo 'Running Calculator Application...'
                 bat '''
-                (
-                echo 2
-                echo 6
-                echo 2
-                echo 5
-                ) | java Calculator
-                '''
+(
+echo 1
+echo 10
+echo 20
+echo 6
+) | java -cp ".;lib\\mysql-connector-j-9.7.0.jar" Calculator
+'''
             }
         }
+
     }
 
     post {
+
         success {
             echo 'Build Successful!'
         }
@@ -43,5 +44,6 @@ pipeline {
         always {
             echo 'Pipeline Finished.'
         }
+
     }
 }

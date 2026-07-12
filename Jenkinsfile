@@ -23,7 +23,7 @@ pipeline {
 echo 1
 echo 10
 echo 20
-echo 6
+echo 5
 ) | java -cp ".;lib\\mysql-connector-j-9.7.0.jar" Calculator
 '''
             }
